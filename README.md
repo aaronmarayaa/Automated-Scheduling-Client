@@ -1,16 +1,27 @@
-# React + Vite
+# Workflow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- Hindi ko uupload sa github yung backend natin para hindi na iba-iba environment(iwas remote debugging). So basically, gagamit ako ng application para maging public yung hosting natin. Baka magkaroon lang tayo ng time kung kailan open yung hosting na’yon.
 
-Currently, two official plugins are available:
+- Everytime na kukuha tayo ng changes from master branch(sa github repository), git rebase gamitin natin(para hindi magulo git history natin), tas tsaka ko immerge sa main/master branch. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Para ma-rebase, git fetch gamitin niyo, huwag git pull, then i-rebase niyo sa working branch niyo. 
+    >Ex. `git fetch` `git rebase <branch_name>`
 
-## React Compiler
+- Huwag niyo directly i-edit yung main/master branch, create kayo ng branch niyo, and dun niyo ilagay mga changes na gagawin niyo.
+Sa branching, gagamitin tayo ng simpleng naming convention(name-niyo/***feature-na-ginagawa-niyo***).
+    >Ex. `git branch` ***`john/homepage`***
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Gamit din tayo ng message conventions sa git messages natin, make sure na descriptive and concise lalagay natin para madaling balikan yung history if ever may problem.
+    - ***`feat:`*** kapag maglalagay lang ng panibagong feature sa api or UI.
+        >Ex. feat: Add logout button in home page.
+    - ***`ref:`*** kapag may binago sa code pero hindi nabago feature ng program 
+        >Ex. ref: remove unused variables.
+    - ***`style:`*** kapag maglalagay ng style or UI/UX related na design/changes.
+        >Ex. style: change the background color.
+    - ***`fix:`*** bago gamitin yung message convention na to, gagawa ulit kay ng branch, papangalanan niyo ng (name-niyo/bugfix/saang-part-yung-inaayos).
+        >Ex. fix: configure the api fetching.
+    - ***`docs:`*** kapag documentation lang uupload natin.
+    - ***`add`***, kapag binubuo pa lang yung program pero gusto niyo na isave yung commit niyo.
+        >Ex. add an input for username and password.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Yung API Endpoints, to follow nlng muna:>
